@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import axios from 'axios'
 
 function Home() {
     let dispatch = useDispatch();
     let data=useSelector((state) => state.data);
     useEffect(()=>{
         async function getDoctorDetails(){
-            let resp=await axios.get("https://api-bdti.onrender.com/doctors");
+            let resp=await axios.get('https://api-bdti.onrender.com/doctors/');
             dispatch({type:"add",payload:resp.data})
         }
         getDoctorDetails()
